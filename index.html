@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ignite 2025 — College Fest</title>
+  <meta name="description" content="Official website for Ignite 2025 College Fest — events, schedule, registration and more." />
+  <style>
+    :root{
+      --bg: #0b0f1a;
+      --card: #12172a;
+      --muted: #8fa0ff;
+      --text: #e6e9ff;
+      --accent: #7c5cff;
+      --accent-2: #19e3a7;
+      --danger: #ff6b6b;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:radial-gradient(1200px 600px at 20% -10%, rgba(124,92,255,.25), transparent 60%), radial-gradient(800px 400px at 120% 10%, rgba(25,227,167,.15), transparent 50%), var(--bg); color:var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:1000;background:rgba(11,15,26,.75);backdrop-filter:saturate(1.2) blur(10px); border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.5px}
+    .brand .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;box-shadow:var(--shadow)}
+    .brand .logo svg{filter:drop-shadow(0 4px 8px rgba(0,0,0,.2))}
+
+    .nav a{opacity:.9}
+    .nav a:hover{opacity:1}
+    .nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0}
+
+    .menu-btn{display:none; background:none;border:1px solid rgba(255,255,255,.14); color:var(--text); padding:8px 10px; border-radius:12px}
+
+    @media (max-width: 850px){
+      .nav ul{display:none}
+      .menu-btn{display:inline-flex}
+      .mobile-menu{display:none; position:absolute; inset:60px 16px auto 16px; background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:16px; box-shadow:var(--shadow)}
+      .mobile-menu.open{display:block}
+      .mobile-menu a{display:block;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.06)}
+      .mobile-menu a:last-child{border-bottom:none}
+    }
+
+    /* Hero */
+    .hero{padding:80px 0 40px; position:relative; overflow:hidden}
+    .hero-grid{display:grid; grid-template-columns: 1.2fr 1fr; gap:28px; align-items:center}
+    .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(124,92,255,.18); border:1px solid rgba(124,92,255,.35); color:var(--muted); padding:6px 10px;border-radius:999px;font-size:13px}
+    .title{font-size:clamp(28px, 4vw, 52px); line-height:1.05; margin:14px 0}
+    .subtitle{opacity:.9; max-width:60ch}
+    .stats{display:flex; gap:16px; flex-wrap:wrap; margin:22px 0}
+    .stat{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); padding:14px 16px; border-radius:16px; min-width:120px; text-align:center}
+
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+    .btn{display:inline-flex;align-items:center;gap:10px; padding:12px 16px; border-radius:14px; border:1px solid rgba(255,255,255,.12); background:linear-gradient(180deg, rgba(124,92,255,.2), rgba(124,92,255,.05)); color:var(--text); font-weight:600; cursor:pointer}
+    .btn.primary{background:linear-gradient(180deg, var(--accent), #5b3bff); border-color:transparent}
+    .btn.ghost{background:transparent}
+
+    .countdown{display:grid; grid-template-columns: repeat(4, minmax(70px, 110px)); gap:12px; margin-top:18px}
+    .timebox{background:var(--card); border:1px solid rgba(255,255,255,.08); padding:14px 12px; border-radius:14px; text-align:center}
+    .timebox h3{margin:0;font-size:28px}
+    .timebox span{font-size:12px; opacity:.8}
+
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr}
+    }
+
+    /* Sections */
+    section{padding:56px 0}
+    .section-title{font-size: clamp(22px, 3vw, 34px); margin:0 0 18px}
+    .section-desc{opacity:.85; margin:0 0 22px; max-width:65ch}
+
+    .cards{display:grid; grid-template-columns: repeat(3, 1fr); gap:18px}
+    .card{background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow)}
+    .card h4{margin:0 0 6px}
+    .pill{display:inline-flex; align-items:center; gap:6px; padding:4px 8px; border-radius:999px; font-size:12px; border:1px solid rgba(255,255,255,.14); opacity:.9}
+
+    @media (max-width: 900px){
+      .cards{grid-template-columns:1fr}
+    }
+
+    /* Schedule */
+    .schedule{width:100%; border-collapse:collapse; overflow:hidden; border-radius:14px}
+    .schedule th, .schedule td{padding:12px 14px; border-bottom:1px solid rgba(255,255,255,.08)}
+    .schedule tr:hover{background:rgba(255,255,255,.04)}
+
+    /* Gallery */
+    .gallery{display:grid; grid-template-columns: repeat(6, 1fr); gap:10px}
+    .gallery img{border-radius:12px; aspect-ratio: 1 / 1; object-fit:cover; border:1px solid rgba(255,255,255,.08)}
+    @media (max-width: 900px){ .gallery{grid-template-columns: repeat(3, 1fr)} }
+
+    /* Sponsors */
+    .sponsors{display:grid; grid-template-columns: repeat(5, 1fr); gap:14px; align-items:center}
+    .sponsor{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:12px; height:70px; display:grid; place-items:center; font-weight:700; opacity:.9}
+    @media (max-width: 900px){ .sponsors{grid-template-columns: repeat(2, 1fr)} }
+
+    /* Form */
+    form{display:grid; gap:12px; max-width:720px}
+    label{font-size:14px; opacity:.9}
+    input, select, textarea{width:100%; padding:12px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.16); background:#0f152a; color:var(--text)}
+    input:focus, select:focus, textarea:focus{outline:2px solid var(--accent); border-color:transparent}
+    .help{font-size:12px; opacity:.7}
+
+    /* Footer */
+    footer{padding:40px 0; border-top:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.02)}
+    .footgrid{display:grid; grid-template-columns: 2fr 1fr 1fr; gap:20px}
+    .muted{opacity:.75}
+    @media (max-width: 900px){ .footgrid{grid-template-columns:1fr} }
+
+    /* Toast */
+    .toast{position:fixed; right:16px; bottom:16px; background:var(--card); border:1px solid rgba(255,255,255,.16); border-radius:12px; padding:12px 14px; box-shadow:var(--shadow); display:none}
+    .toast.show{display:block; animation: fadeIn .25s ease-out}
+    @keyframes fadeIn{from{opacity:0; transform: translateY(8px)} to{opacity:1; transform:none}}
+
+    /* Utilities */
+    .grid-2{display:grid; grid-template-columns: 1fr 1fr; gap:16px}
+    @media (max-width: 900px){.grid-2{grid-template-columns:1fr}}
+    .center{text-align:center}
+    .divider{height:1px;background:linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent); margin:28px 0}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.77 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" stroke="white"/>
+          </svg>
+        </span>
+        IGNITE 2025
+      </a>
+
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#sponsors">Sponsors</a></li>
+          <li><a href="#register">Register</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+
+    <div class="container mobile-menu" id="mobileMenu" aria-label="Mobile menu">
+      <a href="#about">About</a>
+      <a href="#events">Events</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#sponsors">Sponsors</a>
+      <a href="#register">Register</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">✨ 10–12 October 2025 · Campus Arena</span>
+        <h1 class="title">Where ideas spark, talents shine, and memories ignite.</h1>
+        <p class="subtitle">Three days of cultural, technical and sports extravaganza. Compete, collaborate and celebrate with students from 50+ colleges.</p>
+
+        <div class="stats" role="list">
+          <div class="stat" role="listitem">
+            <div class="muted">Participants</div>
+            <div style="font-weight:700; font-size:20px">5,000+</div>
+          </div>
+          <div class="stat" role="listitem">
+            <div class="muted">Events</div>
+            <div style="font-weight:700; font-size:20px">35+</div>
+          </div>
+          <div class="stat" role="listitem">
+            <div class="muted">Prize Pool</div>
+            <div style="font-weight:700; font-size:20px">₹10,00,000</div>
+          </div>
+        </div>
+
+        <div class="cta">
+          <a href="#register" class="btn primary">Register Now</a>
+          <a href="#events" class="btn ghost">Explore Events</a>
+        </div>
+
+        <div class="countdown" aria-label="Countdown to fest" id="countdown">
+          <div class="timebox"><h3 id="d">00</h3><span>Days</span></div>
+          <div class="timebox"><h3 id="h">00</h3><span>Hours</span></div>
+          <div class="timebox"><h3 id="m">00</h3><span>Minutes</span></div>
+          <div class="timebox"><h3 id="s">00</h3><span>Seconds</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?q=80&w=1200&auto=format&fit=crop" alt="Crowd enjoying a concert with lights" style="border-radius:14px"/>
+          <div class="muted" style="margin-top:10px">Snapshot from last year’s closing concert</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About the Fest</h2>
+      <p class="section-desc">IGNITE is our annual inter‑college festival celebrating innovation and culture. This year’s theme is <strong>“Future/Now”</strong>—sustainability, AI, and inclusive creativity. Expect workshops, hackathons, battles of bands, dance, e‑sports, and more.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h4>What’s New in 2025</h4>
+          <ul>
+            <li>Green Campus challenge ♻️</li>
+            <li>AI Art & Code showcase 🤖🎨</li>
+            <li>Pro‑shows every night 🎤</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Quick Info</h4>
+          <ul>
+            <li>Dates: 10–12 Oct 2025</li>
+            <li>Venue: Campus Arena</li>
+            <li>Open to all college students</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section id="events">
+    <div class="container">
+      <h2 class="section-title">Events Line‑Up</h2>
+      <p class="section-desc">From tech sprints to cultural showdowns—pick your stage and own it.</p>
+      <div class="cards">
+        <article class="card" aria-label="Hackathon">
+          <div class="pill">Tech • Team</div>
+          <h4>24‑Hour Hackathon</h4>
+          <p>Build solutions for real problems. Themes: Health, Climate, Ed‑Tech.</p>
+          <div class="muted">Date: 10 Oct · Venue: Lab Block</div>
+        </article>
+        <article class="card" aria-label="Dance Battle">
+          <div class="pill">Culture • Crew</div>
+          <h4>Street Dance Battle</h4>
+          <p>Bring your crew. 3‑round knockout with freestyle finals.</p>
+          <div class="muted">Date: 11 Oct · Venue: Main Stage</div>
+        </article>
+        <article class="card" aria-label="E‑Sports">
+          <div class="pill">Gaming • Solo/Team</div>
+          <h4>Esports Championship</h4>
+          <p>Valorant, BGMI, FC25—qualifiers + LAN finals.</p>
+          <div class="muted">Date: 10–12 Oct · Venue: Arena</div>
+        </article>
+        <article class="card" aria-label="Battle of Bands">
+          <div class="pill">Music • Bands</div>
+          <h4>Battle of Bands</h4>
+          <p>Originals encouraged. Backline provided. 12‑min sets.</p>
+          <div class="muted">Date: 12 Oct · Venue: Amphitheatre</div>
+        </article>
+        <article class="card" aria-label="Photography Walk">
+          <div class="pill">Art • Solo</div>
+          <h4>Photo Walk & Exhibit</h4>
+          <p>City walk + on‑spot theme. Exhibit top 20 on Day 3.</p>
+          <div class="muted">Date: 11 Oct · Venue: Gate A</div>
+        </article>
+        <article class="card" aria-label="Quiz">
+          <div class="pill">Trivia • Team</div>
+          <h4>Ultimate Quiz</h4>
+          <p>General + Pop culture. Prelims then grand finale.</p>
+          <div class="muted">Date: 10 Oct · Venue: Hall 2</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule -->
+  <section id="schedule">
+    <div class="container">
+      <h2 class="section-title">Schedule</h2>
+      <p class="section-desc">Subject to change. Exact slots will be emailed to registered participants.</p>
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <h4>Day 1 — Fri, 10 Oct</h4>
+            <table class="schedule" aria-label="Day 1 schedule">
+              <thead><tr><th>Time</th><th>Event</th><th>Venue</th></tr></thead>
+              <tbody>
+                <tr><td>09:00</td><td>Inauguration & Keynote</td><td>Main Stage</td></tr>
+                <tr><td>10:30</td><td>Hackathon Kickoff</td><td>Lab Block</td></tr>
+                <tr><td>14:00</td><td>Quiz Prelims</td><td>Hall 2</td></tr>
+                <tr><td>18:30</td><td>Pro‑Show</td><td>Open Grounds</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h4>Day 2 — Sat, 11 Oct</h4>
+            <table class="schedule" aria-label="Day 2 schedule">
+              <thead><tr><th>Time</th><th>Event</th><th>Venue</th></tr></thead>
+              <tbody>
+                <tr><td>09:00</td><td>Workshops</td><td>Innovation Hub</td></tr>
+                <tr><td>11:00</td><td>Photo Walk</td><td>Gate A</td></tr>
+                <tr><td>16:00</td><td>Dance Battle</td><td>Main Stage</td></tr>
+                <tr><td>19:00</td><td>DJ Night</td><td>Open Grounds</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <h4>Day 3 — Sun, 12 Oct</h4>
+        <table class="schedule" aria-label="Day 3 schedule">
+          <thead><tr><th>Time</th><th>Event</th><th>Venue</th></tr></thead>
+          <tbody>
+            <tr><td>10:00</td><td>Esports Finals</td><td>Arena</td></tr>
+            <tr><td>12:00</td><td>Project Expo</td><td>Hall 1</td></tr>
+            <tr><td>16:00</td><td>Battle of Bands</td><td>Amphitheatre</td></tr>
+            <tr><td>20:00</td><td>Closing Ceremony</td><td>Main Stage</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <div class="container">
+      <h2 class="section-title">Gallery</h2>
+      <p class="section-desc">A glimpse of the vibe. Replace images with your own.</p>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1200&auto=format&fit=crop" alt="Band performing on stage">
+        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1200&auto=format&fit=crop" alt="Audience cheering at night">
+        <img src="https://images.unsplash.com/photo-1515165562835-c3b8c8b5b0d4?q=80&w=1200&auto=format&fit=crop" alt="Hackathon coding session">
+        <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=1200&auto=format&fit=crop" alt="Dancers mid‑performance">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1200&auto=format&fit=crop" alt="Gaming arena">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" alt="Crowd with confetti">
+      </div>
+    </div>
+  </section>
+
+  <!-- Sponsors -->
+  <section id="sponsors">
+    <div class="container">
+      <h2 class="section-title">Sponsors</h2>
+      <p class="section-desc">Thanks to our partners for powering the experience.</p>
+      <div class="sponsors">
+        <div class="sponsor">NovaTech</div>
+        <div class="sponsor">SoundWave</div>
+        <div class="sponsor">PixelBox</div>
+        <div class="sponsor">EcoRise</div>
+        <div class="sponsor">GameOn</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Registration -->
+  <section id="register">
+    <div class="container">
+      <h2 class="section-title">Register Now</h2>
+      <p class="section-desc">Fill the form below. You’ll receive a confirmation email with payment details.</p>
+      <form id="regForm" novalidate>
+        <div class="grid-2">
+          <div>
+            <label for="name">Full Name</label>
+            <input id="name" name="name" required placeholder="Your full name" />
+          </div>
+          <div>
+            <label for="college">College</label>
+            <input id="college" name="college" required placeholder="Your college name" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com" />
+          </div>
+          <div>
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" pattern="[0-9]{10}" required placeholder="10‑digit number" />
+            <div class="help">Numbers only, e.g., 9876543210</div>
+          </div>
+        </div>
+        <div>
+          <label for="event">Select Event</label>
+          <select id="event" name="event" required>
+            <option value="">-- Choose an event --</option>
+            <option>24‑Hour Hackathon</option>
+            <option>Street Dance Battle</option>
+            <option>Esports Championship</option>
+            <option>Battle of Bands</option>
+            <option>Photo Walk & Exhibit</option>
+            <option>Ultimate Quiz</option>
+          </select>
+        </div>
+        <div>
+          <label for="notes">Team Members / Notes (optional)</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="List teammates, preferences, etc."></textarea>
+        </div>
+        <div class="cta">
+          <button class="btn primary" type="submit">Submit Registration</button>
+          <button class="btn ghost" type="button" id="exportCsv">Export CSV</button>
+        </div>
+        <div class="help">By registering, you agree to the fest rules & code of conduct.</div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-desc">Have questions or want to sponsor? Reach out.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Get in Touch</h4>
+          <p class="muted">Email: ignitefest@college.edu<br/>Phone: +91 98765 43210</p>
+          <p class="muted">Address: Campus Arena, Knowledge City, 560001</p>
+          <div class="divider"></div>
+          <p class="muted">Follow us:
+            <a href="#" aria-label="Instagram">Instagram</a> ·
+            <a href="#" aria-label="YouTube">YouTube</a> ·
+            <a href="#" aria-label="X">X</a>
+          </p>
+        </div>
+        <div class="card">
+          <h4>Map</h4>
+          <p class="muted">Embed your Google Map iframe here</p>
+          <div style="background:#0f152a;border:1px solid rgba(255,255,255,.08); border-radius:14px; height:260px; display:grid; place-items:center;">
+            <span class="muted">Map Placeholder</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footgrid">
+      <div>
+        <div class="brand"><span class="logo" aria-hidden="true"></span> IGNITE 2025</div>
+        <p class="muted">© 2025 Ignite College Fest. All rights reserved.</p>
+      </div>
+      <div>
+        <h4 style="margin:0 0 10px">Quick Links</h4>
+        <p class="muted"><a href="#events">Events</a><br><a href="#register">Register</a><br><a href="#contact">Contact</a></p>
+      </div>
+      <div>
+        <h4 style="margin:0 0 10px">Policies</h4>
+        <p class="muted"><a href="#">Code of Conduct</a><br><a href="#">Privacy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Registration saved locally ✅</div>
+
+  <script>
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', ()=> mobileMenu.classList.remove('open')));
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e){
+        const id = this.getAttribute('href');
+        if(id.length > 1){
+          e.preventDefault();
+          document.querySelector(id).scrollIntoView({behavior: 'smooth'});
+        }
+      })
+    });
+
+    // Countdown (set your fest start date/time here)
+    const target = new Date('October 10, 2025 09:00:00');
+    const d = document.getElementById('d');
+    const h = document.getElementById('h');
+    const m = document.getElementById('m');
+    const s = document.getElementById('s');
+
+    function updateCountdown(){
+      const now = new Date();
+      const diff = Math.max(0, target - now);
+      const days = Math.floor(diff / (1000*60*60*24));
+      const hours = Math.floor((diff / (1000*60*60)) % 24);
+      const mins = Math.floor((diff / (1000*60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      d.textContent = String(days).padStart(2,'0');
+      h.textContent = String(hours).padStart(2,'0');
+      m.textContent = String(mins).padStart(2,'0');
+      s.textContent = String(secs).padStart(2,'0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Registration form (save locally + CSV export)
+    const form = document.getElementById('regForm');
+    const toast = document.getElementById('toast');
+    const exportBtn = document.getElementById('exportCsv');
+
+    function showToast(msg){ toast.textContent = msg; toast.classList.add('show'); setTimeout(()=> toast.classList.remove('show'), 2500) }
+
+    function getEntries(){
+      try { return JSON.parse(localStorage.getItem('ignite_registrations') || '[]'); } catch { return [] }
+    }
+    function setEntries(list){ localStorage.setItem('ignite_registrations', JSON.stringify(list)) }
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      if(!form.reportValidity()) return;
+      const data = Object.fromEntries(new FormData(form).entries());
+      data.timestamp = new Date().toISOString();
+      const entries = getEntries();
+      entries.push(data);
+      setEntries(entries);
+      form.reset();
+      showToast('Registration saved locally ✅');
+    });
+
+    exportBtn.addEventListener('click', ()=>{
+      const rows = getEntries();
+      if(!rows.length){ showToast('No registrations to export'); return }
+      const cols = ['name','college','email','phone','event','notes','timestamp'];
+      const csv = [cols.join(',')].concat(rows.map(r=> cols.map(c=> '"'+(String(r[c]||'').replace(/"/g,'""'))+'"').join(','))).join('\n');
+      const blob = new Blob([csv], {type:'text/csv'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'ignite_registrations.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+  </script>
+</body>
+</html>
